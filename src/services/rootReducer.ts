@@ -1,10 +1,9 @@
 import { combineSlices } from '@reduxjs/toolkit';
-
-import constructorSlice from './slices/constructor-slice.ts';
-import ingredientsSlice from './slices/ingredient-slice.ts';
-import orderSlice from './slices/order-slice.ts';
-import userReducer from './slices/user-slice.ts';
-import feedSlice from './slices/feed-slice.ts';
+import constructorSlice from './slices/constructor-slice';
+import ingredientsSlice from './slices/ingredient-slice';
+import orderSlice from './slices/order-slice';
+import userReducer from './slices/user-slice';
+import feedSlice from './slices/feed-slice';
 
 export const RootReducer = combineSlices({
   ingredients: ingredientsSlice,

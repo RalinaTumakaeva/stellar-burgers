@@ -12,7 +12,6 @@ import {
   type TLoginData,
 } from '@utils/burger-api';
 import { setCookie, deleteCookie } from '@utils/cookie';
-
 import type { TUser } from '@utils-types';
 
 export const registerUser = createAsyncThunk(

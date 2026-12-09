@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { getFeedsApi, getOrderByNumberApi } from '@utils/burger-api';
 import type { TOrder } from '@utils-types';
+import type { RootState } from '@/services/store';
 
 type FeedState = {
   orders: TOrder[];
@@ -43,7 +44,6 @@ const feedSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-
       .addCase(getFeeds.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -58,7 +58,6 @@ const feedSlice = createSlice({
         state.isLoading = false;
         state.error = new Error(action.error.message ?? 'Ошибка загрузки ленты');
       })
-
       .addCase(fetchOrderByNumber.pending, (state) => {
         state.isOrderLoading = true;
         state.error = null;
@@ -76,24 +75,20 @@ const feedSlice = createSlice({
 
 export const { clearSelectedOrder } = feedSlice.actions;
 
-export const selectFeedOrders = (state: { feed: FeedState }): TOrder[] =>
-  state.feed.orders;
+export const selectFeedOrders = (state: RootState): TOrder[] => state.feed.orders;
 
-export const selectFeedTotal = (state: { feed: FeedState }): number => state.feed.total;
+export const selectFeedTotal = (state: RootState): number => state.feed.total;
 
-export const selectFeedTotalToday = (state: { feed: FeedState }): number =>
-  state.feed.totalToday;
+export const selectFeedTotalToday = (state: RootState): number => state.feed.totalToday;
 
-export const selectFeedLoading = (state: { feed: FeedState }): boolean =>
-  state.feed.isLoading;
+export const selectFeedLoading = (state: RootState): boolean => state.feed.isLoading;
 
-export const selectFeedError = (state: { feed: FeedState }): Error | null =>
-  state.feed.error;
+export const selectFeedError = (state: RootState): Error | null => state.feed.error;
 
-export const selectSelectedOrder = (state: { feed: FeedState }): TOrder | null =>
+export const selectSelectedOrder = (state: RootState): TOrder | null =>
   state.feed.selectedOrder;
 
-export const selectOrderByNumberLoading = (state: { feed: FeedState }): boolean =>
+export const selectOrderByNumberLoading = (state: RootState): boolean =>
   state.feed.isOrderLoading;
 
 export default feedSlice.reducer;
