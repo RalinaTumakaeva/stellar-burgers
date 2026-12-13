@@ -1,23 +1,31 @@
 import { Preloader, OrderInfoUI } from '@ui';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
 
 import type { TIngredient } from '@utils-types';
 
+import { useDispatch, useSelector } from '../../services/store';
+import { selectIngredients } from '../../services/slices/ingredient-slice';
+import {
+  fetchOrderByNumber,
+  selectOrderByNumberLoading,
+  selectSelectedOrder
+} from '../../services/slices/feed-slice';
+
 export const OrderInfo = (): React.JSX.Element => {
-  /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0,
-  };
+  const { id } = useParams<{ id: string }>();
+  const dispatch = useDispatch();
 
-  const ingredients: TIngredient[] = [];
+  const ingredients = useSelector(selectIngredients);
+  const orderData = useSelector(selectSelectedOrder);
+  const isOrderLoading = useSelector(selectOrderByNumberLoading);
 
-  /* Готовим данные для отображения */
+  useEffect(() => {
+    if (id) {
+      dispatch(fetchOrderByNumber(Number(id)));
+    }
+  }, [dispatch, id]);
+
   const orderInfo = useMemo(() => {
     if (!orderData || !ingredients.length) return null;
 
@@ -25,7 +33,7 @@ export const OrderInfo = (): React.JSX.Element => {
 
     type TIngredientsWithCount = Record<string, TIngredient & { count: number }>;
 
-    const ingredientsInfo = orderData.ingredients.reduce(
+    const ingredientsInfo = (orderData.ingredients ?? []).reduce(
       (acc: TIngredientsWithCount, item) => {
         if (!acc[item]) {
           const ingredient = ingredients.find((ing) => ing._id === item);
@@ -57,7 +65,7 @@ export const OrderInfo = (): React.JSX.Element => {
     };
   }, [orderData, ingredients]);
 
-  if (!orderInfo) {
+  if (!orderInfo || isOrderLoading) {
     return <Preloader />;
   }
 
